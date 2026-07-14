@@ -4,7 +4,8 @@ export const calculateDetails = (
 	rawData: PortfolioStock[],
 ): PortfolioStock[] => {
 	const withValues = rawData.map((stock) => {
-		const currentValue = stock.currentMarketPrice * stock.quantity;
+		const currentValue =
+			Math.round(stock.currentMarketPrice * stock.quantity * 100) / 100;
 		const profitLoss = currentValue - stock.investedAmount;
 		return { ...stock, currentValue, profitLoss };
 	});
@@ -23,10 +24,39 @@ export const mergeLiveUpdates = (
 	current: PortfolioStock[],
 	updates: LiveQuoteUpdate[],
 ): PortfolioStock[] => {
+	if (updates.length === 0) return current;
 	const updateMap = new Map(updates.map((u) => [u.symbol, u]));
 
 	return current.map((stock) => {
 		const update = updateMap.get(stock.symbol);
-		return update ? { ...stock, ...update } : stock;
+		if (!update) return stock;
+		return {
+			...stock,
+			...update,
+			// Preserve existing error if update doesn't have one;
+			// clear only when update explicitly returns no error
+			errorMessage: update.errorMessage ?? stock.errorMessage,
+		};
 	});
+};
+
+export const formatCurrency = (value: number): string => {
+	return `₹${Math.round(value).toLocaleString("en-IN")}`;
+};
+
+export const cx = (...classes: Array<string | false | undefined>) => {
+	return classes.filter(Boolean).join(" ");
+};
+
+export const getGainLossClasses = (
+	value: number,
+	variant: "text" | "badge" = "text",
+) => {
+	const isPositive = value >= 0;
+	if (variant === "badge") {
+		return isPositive
+			? "text-success bg-success-bg"
+			: "text-destructive bg-destructive-bg";
+	}
+	return isPositive ? "text-success" : "text-destructive";
 };

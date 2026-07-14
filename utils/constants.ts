@@ -4,6 +4,7 @@ export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 export const API_END_POINTS = {
 	GET_PORTFOLIO: `${API_BASE_URL}/api/v1/portfolio`,
+	GET_PRICES: `${API_BASE_URL}/api/v1/portfolio/prices`,
 };
 
 export const dummyPortfolio: PortfolioStock[] = [
@@ -137,3 +138,15 @@ export const dummyPortfolio: PortfolioStock[] = [
 		errorMessage: "Simulated stale quote",
 	},
 ];
+
+export const NUMERIC_COLUMN_IDS = new Set([
+	"quantity",
+	"purchasePrice",
+	"currentMarketPrice",
+	"investedAmount",
+	"currentValue",
+	"profitLoss",
+	"peRatio",
+	"eps",
+	"weight",
+]);

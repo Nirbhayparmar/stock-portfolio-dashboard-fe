@@ -22,5 +22,5 @@ export type PortfolioResponse = {
 
 export type LiveQuoteUpdate = Pick<
 	PortfolioStock,
-	"symbol" | "currentMarketPrice" | "eps" | "peRatio"
+	"symbol" | "currentMarketPrice" | "eps" | "peRatio" | "errorMessage"
 >;
