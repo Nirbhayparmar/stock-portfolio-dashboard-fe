@@ -43,19 +43,25 @@ const columns = [
 	}),
 	columnHelper.accessor("purchasePrice", {
 		header: "Purchase Price",
+		cell: (info) => info.getValue().toLocaleString("en-IN"),
 		aggregatedCell: () => <span>&nbsp;</span>,
 	}),
 	columnHelper.accessor("currentMarketPrice", {
 		header: "CMP",
+		cell: (info) => info.getValue().toLocaleString("en-IN"),
 		aggregatedCell: () => <span>&nbsp;</span>,
 	}),
 	columnHelper.accessor("investedAmount", {
 		header: "Invested",
 		aggregationFn: "sum",
+		cell: (info) => info.getValue().toLocaleString("en-IN"),
+		aggregatedCell: (info) => info.getValue<number>().toLocaleString("en-IN"),
 	}),
 	columnHelper.accessor("currentValue", {
 		header: "Current value",
 		aggregationFn: "sum",
+		aggregatedCell: (info) =>
+			parseFloat(info.getValue<number>().toFixed(2)).toLocaleString("en-IN"),
 	}),
 	columnHelper.accessor("profitLoss", {
 		header: "Gain/loss",
@@ -82,6 +88,7 @@ const columns = [
 	}),
 	columnHelper.accessor("eps", {
 		header: "Latest earnings",
+		cell: (info) => info.getValue().toLocaleString("en-IN"),
 		aggregatedCell: () => <span>&nbsp;</span>,
 	}),
 	columnHelper.accessor("weight", {
